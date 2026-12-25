@@ -197,8 +197,11 @@ def suit_scene():
     rrect(256,30,88,52,22,INK)
     rrect(256,64,88,14,6,GOLD)
     ellipse(300,84,78,15,INK)
-    # pocket windows with mini suits inside
+    # pocket windows with mini suits inside, striped shop awnings above
     for wx in (140,360):
+        for k in range(6):
+            poly([(wx-12+k*21,378),(wx+9+k*21,378),(wx+15+k*21,404),(wx-6+k*21,404)],
+                 CORAL if k%2 else CREAM)
         window(wx,392,100,168)
         cx=wx+50
         poly([(cx-30,452),(cx+30,452),(cx+24,540),(cx-24,540)], NAVY)
@@ -227,6 +230,11 @@ def suit_scene():
     rrect(34,666,92,40,10,GOLD)
     text("OPEN",80,676,3.4,INK)
     planter(532,688)
+    # street lamp on the pavement, shopfront lighting
+    line(566,470,566,700,7,INK)
+    line(566,470,536,446,7,INK)
+    ellipse(530,442,17,17,GOLD); ellipse(530,442,26,26,GOLD,70)
+    ellipse(566,704,22,8,INK)
 
 def save(path):
     raw = bytearray()
